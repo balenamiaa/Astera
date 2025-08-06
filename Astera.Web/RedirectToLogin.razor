@@ -1,0 +1,10 @@
+﻿@using Astera.Shared
+@inject NavigationManager NavigationManager
+
+@code {
+    protected override void OnInitialized()
+    {
+        var returnUrl = Uri.EscapeDataString(NavigationManager.Uri);
+        NavigationManager.NavigateTo($"{GlobalConstants.Routes.BffLoginFullPath}?returnUrl={returnUrl}", forceLoad: true);
+    }
+}

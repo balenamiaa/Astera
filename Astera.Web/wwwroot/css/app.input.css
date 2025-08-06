@@ -1,0 +1,639 @@
+@import "tailwindcss";
+@import "./inter.css";
+
+@plugin "daisyui" {
+    themes: gold_light --default, gold_dark --prefersdark;
+}
+
+@custom-variant dark (&:where([data-theme=gold_dark], [data-theme=gold_dark] *));
+
+@plugin "daisyui/theme" {
+    name: "gold_dark";
+    default: true;
+    prefersdark: true;
+    color-scheme: dark;
+    --color-base-100: oklch(24% 0.023 329.708);
+    --color-base-200: oklch(21% 0.021 329.708);
+    --color-base-300: oklch(16% 0.019 329.708);
+    --color-base-content: oklch(72.354% 0.092 79.129);
+
+    /* Semantic colors */
+    --color-primary: oklch(71.996% 0.123 62.756);
+    --color-primary-content: oklch(14.399% 0.024 62.756);
+    --color-primary-focus: oklch(67% 0.14 62.756);
+    --color-primary-hover: oklch(76% 0.11 62.756);
+
+    --color-secondary: oklch(34.465% 0.029 199.194);
+    --color-secondary-content: oklch(86.893% 0.005 199.194);
+    --color-secondary-focus: oklch(30% 0.035 199.194);
+    --color-secondary-hover: oklch(38% 0.025 199.194);
+
+    --color-accent: oklch(42.621% 0.074 224.389);
+    --color-accent-content: oklch(88.524% 0.014 224.389);
+    --color-accent-focus: oklch(38% 0.08 224.389);
+    --color-accent-hover: oklch(46% 0.07 224.389);
+
+    --color-neutral: oklch(16.51% 0.015 326.261);
+    --color-neutral-content: oklch(83.302% 0.003 326.261);
+
+    /* State colors */
+    --color-info: oklch(79.49% 0.063 184.558);
+    --color-info-content: oklch(15.898% 0.012 184.558);
+
+    --color-success: oklch(74.722% 0.072 131.116);
+    --color-success-content: oklch(14.944% 0.014 131.116);
+
+    --color-warning: oklch(88.15% 0.14 87.722);
+    --color-warning-content: oklch(17.63% 0.028 87.722);
+
+    --color-error: oklch(77.318% 0.128 31.871);
+    --color-error-content: oklch(15.463% 0.025 31.871);
+
+    /* UI element properties */
+    --radius-selector: 0.5rem;
+    --radius-field: 0.5rem;
+    --radius-box: 1rem;
+    --size-selector: 0.21875rem;
+    --size-field: 0.25rem;
+    --border: 2px;
+    --depth: 1;
+    --noise: 1;
+
+    /* Shadows for elevation */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -2px rgba(0, 0, 0, 0.25);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+
+    /* Animation timing */
+    --animation-btn: 0.25s;
+    --animation-input: 0.2s;
+    --transition-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-emphasis: cubic-bezier(0.4, 0, 0.6, 1);
+
+    /* Custom spacing and sizing variables */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+
+    --icon-xs: 16px;
+    --icon-sm: 20px;
+    --icon-md: 24px;
+    --icon-lg: 28px;
+    --icon-xl: 32px;
+}
+
+@plugin "daisyui/theme" {
+    name: "gold_light";
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+    --color-base-100: oklch(98% 0.016 73.684);
+    --color-base-200: oklch(95% 0.038 75.164);
+    --color-base-300: oklch(90% 0.076 70.697);
+    --color-base-content: oklch(40% 0.123 38.172);
+
+    /* Semantic colors */
+    --color-primary: oklch(0% 0 0);
+    --color-primary-content: oklch(100% 0 0);
+    --color-primary-focus: oklch(5% 0 0);
+    --color-primary-hover: oklch(10% 0 0);
+
+    --color-secondary: oklch(22.45% 0.075 37.85);
+    --color-secondary-content: oklch(90% 0.076 70.697);
+    --color-secondary-focus: oklch(18% 0.08 37.85);
+    --color-secondary-hover: oklch(26% 0.07 37.85);
+
+    --color-accent: oklch(46.44% 0.111 37.85);
+    --color-accent-content: oklch(90% 0.076 70.697);
+    --color-accent-focus: oklch(42% 0.12 37.85);
+    --color-accent-hover: oklch(50% 0.1 37.85);
+
+    --color-neutral: oklch(55% 0.195 38.402);
+    --color-neutral-content: oklch(98% 0.016 73.684);
+
+    /* State colors */
+    --color-info: oklch(42% 0.199 265.638);
+    --color-info-content: oklch(90% 0.076 70.697);
+
+    --color-success: oklch(43% 0.095 166.913);
+    --color-success-content: oklch(90% 0.076 70.697);
+
+    --color-warning: oklch(82% 0.189 84.429);
+    --color-warning-content: oklch(41% 0.112 45.904);
+
+    --color-error: oklch(70% 0.191 22.216);
+    --color-error-content: oklch(39% 0.141 25.723);
+
+    /* UI element properties */
+    --radius-selector: 2rem;
+    --radius-field: 0.5rem;
+    --radius-box: 1rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 2px;
+    --depth: 1;
+    --noise: 1;
+
+    /* Shadows for elevation */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    /* Animation timing */
+    --animation-btn: 0.25s;
+    --animation-input: 0.2s;
+    --transition-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-emphasis: cubic-bezier(0.4, 0, 0.6, 1);
+
+    /* Custom spacing and sizing variables */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+
+    --icon-xs: 16px;
+    --icon-sm: 20px;
+    --icon-md: 24px;
+    --icon-lg: 28px;
+    --icon-xl: 32px;
+}
+
+html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variant-numeric: oldstyle-nums;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.text-heading-1 {
+    @apply text-3xl sm:text-4xl font-bold leading-tight tracking-tight;
+}
+
+.text-heading-2 {
+    @apply text-2xl sm:text-3xl font-semibold leading-tight tracking-tight;
+}
+
+.text-heading-3 {
+    @apply text-xl sm:text-2xl font-semibold leading-snug;
+}
+
+.text-heading-4 {
+    @apply text-lg sm:text-xl font-medium leading-snug;
+}
+
+.text-body-lg {
+    @apply text-base sm:text-lg leading-relaxed;
+}
+
+.text-body {
+    @apply text-sm sm:text-base leading-relaxed;
+}
+
+.text-body-sm {
+    @apply text-xs sm:text-sm leading-normal;
+}
+
+.space-content {
+    @apply space-y-4 sm:space-y-6;
+}
+
+.space-section {
+    @apply space-y-6 sm:space-y-8;
+}
+
+.padding-content {
+    @apply p-4 sm:p-6;
+}
+
+.padding-section {
+    @apply p-4 sm:p-6 lg:p-8;
+}
+
+.margin-content {
+    @apply m-4 sm:m-6;
+}
+
+.btn {
+    @apply font-medium tracking-wide transition-all duration-200;
+    font-size: var(--text-sm);
+}
+
+.btn-sm {
+    font-size: var(--text-xs);
+}
+
+.btn-lg {
+    font-size: var(--text-base);
+}
+
+.input,
+.textarea,
+.select {
+    @apply transition-all duration-200 border-2;
+    font-size: var(--text-base);
+}
+
+.input-sm,
+.textarea-sm,
+.select-sm {
+    font-size: var(--text-sm);
+}
+
+.input-lg,
+.textarea-lg,
+.select-lg {
+    font-size: var(--text-lg);
+}
+
+.card {
+    @apply shadow-md transition-shadow duration-200 hover:shadow-lg;
+}
+
+.card-compact {
+    @apply shadow-sm;
+}
+
+@media (max-width: 640px) {
+    .responsive-padding {
+        @apply px-4 py-3;
+    }
+
+    .responsive-margin {
+        @apply mx-2 my-3;
+    }
+
+    .responsive-text {
+        @apply text-sm;
+    }
+}
+
+@media (min-width: 641px) {
+    .responsive-padding {
+        @apply px-6 py-4;
+    }
+
+    .responsive-margin {
+        @apply mx-4 my-4;
+    }
+
+    .responsive-text {
+        @apply text-base;
+    }
+}
+
+.line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.retention-aid-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255 255 255 / 0.8) rgba(255 255 255 / 0.2);
+}
+
+.retention-aid-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.retention-aid-scroll::-webkit-scrollbar-track {
+    background: rgba(255 255 255 / 0.2);
+    border-radius: 2px;
+}
+
+.retention-aid-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(255 255 255 / 0.8);
+    border-radius: 2px;
+}
+
+.retention-aid-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255 255 255 / 1);
+}
+
+.focus-enhanced:focus {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+}
+
+.icon-xs {
+    width: var(--icon-xs);
+    height: var(--icon-xs);
+}
+
+.icon-sm {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.icon-md {
+    width: var(--icon-md);
+    height: var(--icon-md);
+}
+
+.icon-lg {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+}
+
+.icon-xl {
+    width: var(--icon-xl);
+    height: var(--icon-xl);
+}
+
+@media (max-width: 768px) {
+    .mobile-stack {
+        @apply flex-col space-y-3 space-x-0;
+    }
+
+    .mobile-full {
+        @apply w-full;
+    }
+
+    .mobile-center {
+        @apply text-center;
+    }
+
+    .mobile-compact {
+        @apply px-3 py-2;
+    }
+}
+
+/* ===========================================
+   BLAZOR LOADING & ERROR UI
+   =========================================== */
+
+.valid.modified:not([type=checkbox]) {
+    @apply border-success border-2 ring-1 ring-success/20;
+    transition: all var(--animation-input) var(--transition-standard);
+}
+
+.invalid {
+    @apply border-error border-2 ring-1 ring-error/20;
+    transition: all var(--animation-input) var(--transition-standard);
+}
+
+.validation-message {
+    @apply text-error text-sm font-medium mt-1;
+    font-size: var(--text-sm);
+}
+
+
+#blazor-error-ui {
+    @apply fixed bottom-0 left-0 right-0 z-50;
+    @apply bg-gradient-to-r from-warning to-warning/90;
+    @apply text-warning-content;
+    @apply shadow-xl border-t-4 border-warning-content/20;
+    @apply backdrop-blur-sm;
+    color-scheme: light dark;
+    padding: 1rem 1.5rem;
+    transform: translateY(100%);
+    transition: transform 0.3s var(--transition-emphasis);
+    font-family: inherit;
+}
+
+#blazor-error-ui.show {
+    transform: translateY(0);
+}
+
+#blazor-error-ui .dismiss {
+    @apply absolute top-4 right-4;
+    @apply btn btn-ghost btn-sm btn-circle;
+    @apply text-warning-content hover:bg-warning-content/10;
+    @apply transition-all duration-200;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+#blazor-error-ui .reload {
+    @apply btn btn-sm btn-outline;
+    @apply border-warning-content text-warning-content;
+    @apply hover:bg-warning-content hover:text-warning;
+    @apply ml-3 transition-all duration-200;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.blazor-error-boundary {
+    @apply bg-gradient-to-br from-error to-error/80;
+    @apply text-error-content;
+    @apply rounded-lg shadow-xl border border-error-content/20;
+    @apply p-6 relative overflow-hidden;
+    position: relative;
+}
+
+.blazor-error-boundary::before {
+    content: "";
+    @apply absolute top-0 left-0 w-full h-1;
+    @apply bg-gradient-to-r from-error-content/40 via-error-content/60 to-error-content/40;
+}
+
+.blazor-error-boundary::after {
+    content: "⚠️ An error has occurred";
+    @apply block font-semibold text-lg mb-2;
+    font-size: var(--text-lg);
+}
+
+.loading-progress {
+    @apply relative block;
+    width: 6rem;
+    height: 6rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.loading-progress circle {
+    fill: none;
+    stroke-width: 0.375rem;
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+    transition: stroke-dasharray 0.3s var(--transition-standard);
+}
+
+.loading-progress circle:first-child {
+    stroke: oklch(from var(--color-base-300) l c h / 0.3);
+}
+
+.loading-progress circle:last-child {
+    stroke: var(--color-primary);
+    stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 4px oklch(from var(--color-primary) l c h / 0.4));
+}
+
+.loading-progress-text {
+    @apply absolute inset-0 flex items-center justify-center text-center font-semibold;
+    @apply text-base-content/80 pointer-events-none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+.loading-subtitle {
+    @apply text-center font-bold mt-6;
+    @apply pointer-events-none;
+    font-size: var(--text-lg);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: linear-gradient(45deg, var(--color-primary), var(--color-accent), var(--color-secondary));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease-in-out infinite;
+    text-shadow: 0 0 20px oklch(from var(--color-primary) l c h / 0.3);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.cosmos-text {
+    @apply font-black tracking-widest;
+    font-size: var(--text-xl);
+    letter-spacing: 0.25em;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.loading-progress-text:after {
+    content: var(--blazor-load-percentage-text, "0%");
+}
+
+code {
+    @apply bg-base-200 text-accent px-1.5 py-0.5 rounded font-mono;
+    @apply border border-base-300;
+    font-size: 0.875em;
+    font-weight: 500;
+}
+
+.form-floating>.form-control-plaintext::placeholder,
+.form-floating>.form-control::placeholder {
+    @apply text-base-content/50 transition-all duration-200;
+    text-align: end;
+}
+
+.form-floating>.form-control-plaintext:focus::placeholder,
+.form-floating>.form-control:focus::placeholder {
+    @apply text-base-content/70;
+    text-align: start;
+}
+
+@keyframes progress-spin {
+    0% {
+        transform: rotate(-90deg);
+    }
+
+    100% {
+        transform: rotate(270deg);
+    }
+}
+
+.loading-progress circle:last-child {
+    animation: progress-spin 2s ease-in-out infinite;
+}
+
+@media (prefers-color-scheme: dark) {
+    .loading-progress circle:first-child {
+        stroke: oklch(from var(--color-base-200) l c h / 0.4);
+    }
+
+    code {
+        @apply bg-base-300/50;
+    }
+}
+
+@media (max-width: 640px) {
+    .loading-progress {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .loading-progress-text {
+        font-size: var(--text-xs);
+    }
+
+    .loading-progress circle {
+        stroke-width: 0.25rem;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(100%);
+    }
+}
+
+#blazor-error-ui.show {
+    animation: slideUp 0.3s var(--transition-emphasis) forwards;
+}
+
+#blazor-error-ui.hide {
+    animation: slideDown 0.3s var(--transition-emphasis) forwards;
+}
+
+.loading-progress-container {
+    @apply flex items-center justify-center min-h-screen w-full;
+    @apply bg-gradient-to-br from-base-100 to-base-200;
+}

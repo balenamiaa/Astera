@@ -1,0 +1,36 @@
+@page "/VerifyEmail"
+@using Astera.Shared
+
+<PageTitle>Verify Your Email</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Please Verify Your Email</h2>
+                    <div class="text-center mb-4">
+                        <i class="fas fa-envelope fa-3x text-primary"></i>
+                    </div>
+                    <p class="card-text">
+                        We've sent you a verification email. Please check your inbox and click the verification link to continue.
+                    </p>
+                    <p class="card-text">
+                        <strong>Note:</strong> You'll need to verify your email before you can sign in to your account.
+                    </p>
+                    <div class="alert alert-info" role="alert">
+                        <small>
+                            <strong>Didn't receive the email?</strong><br>
+                            Check your spam folder or try signing in again to resend the verification email.
+                        </small>
+                    </div>
+                    <div class="text-center">
+                        <a href="@GlobalConstants.Routes.BffLoginFullPath" class="btn btn-primary">
+                            Try Signing In Again
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

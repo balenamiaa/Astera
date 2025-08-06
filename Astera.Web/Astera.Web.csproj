@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- CSS build properties -->
+    <TailwindInputFile>wwwroot/css/app.input.css</TailwindInputFile>
+    <TailwindOutputFile>wwwroot/css/app.output.css</TailwindOutputFile>
+    <NpmCommand Condition="'$(OS)' == 'Windows_NT'">npm.cmd</NpmCommand>
+    <NpmCommand Condition="'$(OS)' != 'Windows_NT'">npm</NpmCommand>
+    <NpxCommand Condition="'$(OS)' == 'Windows_NT'">npx.cmd</NpxCommand>
+    <NpxCommand Condition="'$(OS)' != 'Windows_NT'">npx</NpxCommand>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" />
+  </ItemGroup>
+
+      <ItemGroup>
+        <ProjectReference Include="$(AsteraClientPath)"/>
+    </ItemGroup>
+
+  <ItemGroup>
+    <TailwindDependencies Include="package.json" />
+    <TailwindDependencies Include="package-lock.json" Condition="Exists('package-lock.json')" />
+    <TailwindDependencies Include="$(TailwindInputFile)" />
+    <TailwindDependencies Include="**/*.razor" />
+    <TailwindDependencies Include="**/*.razor.cs" />
+    <TailwindDependencies Include="**/*.cs" Exclude="bin/**;obj/**" />
+  </ItemGroup>
+
+  <Target Name="NpmInstall" BeforeTargets="BeforeBuild" Inputs="package.json" Outputs="node_modules/.package-lock.json">
+    <Message Importance="high" Text="Installing npm dependencies..." />
+    <Exec Command="$(NpmCommand) install" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
+  <Target Name="BuildTailwindCss" BeforeTargets="BeforeBuild;BeforePublish" DependsOnTargets="NpmInstall" Inputs="@(TailwindDependencies)" Outputs="$(TailwindOutputFile)" Condition="'$(Configuration)' == 'Release' OR '$(IsPublishing)' == 'true'">
+    <Message Importance="high" Text="Building Tailwind CSS..." />
+    <Exec Command="$(NpmCommand) run css:build" WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <ItemGroup>
+      <Content Include="$(TailwindOutputFile)" Condition="Exists('$(TailwindOutputFile)')" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CleanTailwindCss" BeforeTargets="Clean">
+    <Delete Files="$(TailwindOutputFile)" Condition="Exists('$(TailwindOutputFile)')" />
+  </Target>
+
+  <Target Name="CleanNodeModules" BeforeTargets="Clean">
+    <RemoveDir Directories="node_modules" Condition="Exists('node_modules')" />
+    <Delete Files="package-lock.json" Condition="Exists('package-lock.json')" />
+  </Target>
+
+</Project>

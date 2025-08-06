@@ -1,0 +1,114 @@
+@page "/Onboard"
+@using Astera.Shared
+@using Astera.Shared.DTOs.Requests
+@using Astera.Client.Abstractions
+@using System.ComponentModel.DataAnnotations
+@inject IAsteraClient AsteraClient
+@inject NavigationManager NavigationManager
+@inject ILogger<Onboard> Logger
+
+<PageTitle>Complete Your Profile</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Complete Your Profile</h2>
+                    <p class="text-center text-muted mb-4">
+                        Just a few more details to get you started.
+                    </p>
+
+                    @if (!string.IsNullOrEmpty(errorMessage))
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @errorMessage
+                        </div>
+                    }
+
+                    <EditForm Model="Input" OnValidSubmit="OnboardUserAsync" FormName="onboard">
+                        <DataAnnotationsValidator />
+                        <ValidationSummary class="text-danger" role="alert" />
+                        
+                        <div class="form-floating mb-3">
+                            <InputText @bind-Value="Input.UserName" id="Input.UserName" class="form-control" 
+                                       autocomplete="username" aria-required="true" placeholder="Username" />
+                            <label for="Input.UserName" class="form-label">Username</label>
+                            <ValidationMessage For="() => Input.UserName" class="text-danger" />
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <InputText @bind-Value="Input.PhoneNumber" id="Input.PhoneNumber" class="form-control" 
+                                       autocomplete="tel" placeholder="Phone Number" />
+                            <label for="Input.PhoneNumber" class="form-label">Phone Number (Optional)</label>
+                            <ValidationMessage For="() => Input.PhoneNumber" class="text-danger" />
+                        </div>
+
+                        <button type="submit" class="w-100 btn btn-lg btn-primary" disabled="@isSubmitting">
+                            @if (isSubmitting)
+                            {
+                                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                <text>Creating Account...</text>
+                            }
+                            else
+                            {
+                                <text>Complete Setup</text>
+                            }
+                        </button>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string? errorMessage;
+    private bool isSubmitting = false;
+
+    [SupplyParameterFromForm]
+    private InputModel Input { get; set; } = new();
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    private async Task OnboardUserAsync()
+    {
+        isSubmitting = true;
+        errorMessage = null;
+
+        try
+        {
+            var request = new OnboardUserRequest
+            {
+                UserName = Input.UserName,
+                PhoneNumber = Input.PhoneNumber
+            };
+
+            var response = await AsteraClient.OnboardUserAsync(request);
+
+            // Redirect to the return URL or home page
+            var redirectUrl = !string.IsNullOrEmpty(ReturnUrl) ? ReturnUrl : "/";
+            NavigationManager.NavigateTo(redirectUrl, forceLoad: true);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error during user onboarding");
+            errorMessage = "An error occurred while setting up your account. Please try again.";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+
+    private sealed class InputModel
+    {
+        [Required]
+        [StringLength(50, MinimumLength = 3)]
+        public string UserName { get; set; } = "";
+
+        [Phone]
+        public string? PhoneNumber { get; set; }
+    }
+} 
